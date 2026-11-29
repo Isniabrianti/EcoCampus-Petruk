@@ -15,7 +15,6 @@ def simpan_laporan(daftar_laporan):
             "deskripsi",
             "status"
         ]
-
         penulis = csv.DictWriter(file, fieldnames=kolom)
         penulis.writeheader()
 
@@ -33,7 +32,6 @@ def muat_laporan():
     try:
         with open(FILE_DATA, "r", newline="", encoding="utf-8") as file:
             pembaca = csv.DictReader(file)
-
             for baris in pembaca:
                 laporan = LaporanSampah(
                     int(baris["id_laporan"]),
@@ -46,5 +44,4 @@ def muat_laporan():
 
     except FileNotFoundError:
         print("File laporan belum tersedia")
-        
     return daftar_laporan
