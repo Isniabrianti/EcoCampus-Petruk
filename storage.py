@@ -10,6 +10,7 @@ def simpan_laporan(daftar_laporan):
     with open(FILE_DATA, "w", newline="", encoding="utf-8") as file:
         kolom = [
             "id_laporan",
+            "npm",
             "lokasi",
             "jenis_sampah",
             "deskripsi",
@@ -21,6 +22,7 @@ def simpan_laporan(daftar_laporan):
         for laporan in daftar_laporan:
             penulis.writerow({
                 "id_laporan": laporan.id_laporan,
+                "npm": laporan.npm,
                 "lokasi": laporan.lokasi,
                 "jenis_sampah": laporan.jenis_sampah,
                 "deskripsi": laporan.deskripsi,
@@ -35,6 +37,7 @@ def muat_laporan():
             for baris in pembaca:
                 laporan = LaporanSampah(
                     int(baris["id_laporan"]),
+                    baris["npm"],
                     baris["lokasi"],
                     baris["jenis_sampah"],
                     baris["deskripsi"]
