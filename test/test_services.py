@@ -15,16 +15,16 @@ class TestLaporanSampah(unittest.TestCase):
 
         self.daftar_laporan = [
             LaporanSampah(
-                3, "2317051001", "Kantin",
-                "Anorganik", "Botol plastik"
+                3, "2517052039", "GIK A",
+                "Plastik", "Botol plastik"
             ),
             LaporanSampah(
-                1, "2317051002", "Ruang Kelas",
-                "Organik", "Sisa makanan"
+                1, "2517052044", "GIK B",
+                "Sampah Organik", "Sisa makanan"
             ),
             LaporanSampah(
-                2, "2317051003", "Toilet",
-                "Residu", "Tisu bekas"
+                2, "2517052038", "Toilet L2",
+                "Lainnya", "Tisu bekas"
             )
         ]
 
@@ -36,7 +36,7 @@ class TestLaporanSampah(unittest.TestCase):
             "GIK A"
         )
         self.assertEqual(len(hasil), 1)
-        self.assertEqual(hasil[0].lokasi, "Kantin")
+        self.assertEqual(hasil[0].lokasi, "GIK A")
 
     def test_cari_laporan_jenis_sampah(self):
     #Menguji pencarian laporan berdasarkan jenis sampah
@@ -75,7 +75,7 @@ class TestLaporanSampah(unittest.TestCase):
         ]
         self.assertEqual(
             daftar_lokasi,
-            ["GIK A", "GIK B", "GIK C"]
+            ["GIK A", "GIK B", "Toilet L2"]
         )
 
     def test_urutkan_id_descending(self):
