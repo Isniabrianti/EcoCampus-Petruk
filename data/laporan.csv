@@ -1,0 +1,6 @@
+id_laporan,npm,lokasi,jenis_sampah,deskripsi,status
+1,mahasiswa,GIK A,Plastik,Banyak sampah plastik di ruang kelas GIK A,Sedang Diproses
+2,mahasiswa,GIK C,Botol Plastik,Ada beberapa sampah botol mineral yang tertinggal dan tidak dibuang dengan benar,Sedang Diproses
+3,mahasiswa,Toilet L1,Lainnya,Ada banyak tisu berserakan di toilet dan membuat saluran air tersumbat,Menunggu Penanganan
+4,mahasiswa,GIK L2,Kertas,Terdapat sampah seperti serpihan kertas di ruang kelas,Menunggu Penanganan
+5,mahasiswa,Halaman Jurusan,Sampah Organik,Banyak sampah organik seperti kulit buah dan sisa makanan di sekitar jurusan ilkom,Menunggu Penanganan

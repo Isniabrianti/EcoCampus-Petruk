@@ -1,4 +1,7 @@
-def cari_laporan(daftar_laporan, kata_kunci):
+#modul services digunakan untuk pencarian, pengurutan, dan perhitungan jumlah laporan
+
+#fungsi untuk mencari laporan dengan kata kunci id, lokasi, jenis sampah dan deskripsi
+def cari_laporan(daftar_laporan, kata_kunci): 
     hasil_pencarian = []
     kata_kunci = kata_kunci.lower()
 
@@ -10,6 +13,7 @@ def cari_laporan(daftar_laporan, kata_kunci):
             hasil_pencarian.append(laporan)
     return hasil_pencarian
 
+#fungsi untuk mengurutkan laporan sampah berdasarkan id laporan, lokasi, atau jenis sampah
 def urutkan_laporan(
         daftar_laporan,
         kunci = "id_laporan",
@@ -30,16 +34,15 @@ def urutkan_laporan(
         for j in range(0, n - i - 1):
             nilai_pertama = ambil_nilai(hasil[j])
             nilai_kedua = ambil_nilai(hasil[j+1])
-
             if reverse:
                 kondisi = nilai_pertama < nilai_kedua
             else:
                 kondisi = nilai_pertama > nilai_kedua
-
             if kondisi:
                 hasil[j], hasil[j+1] = (hasil[j+1], hasil[j])
     return hasil
 
+#fungsi untuk menghitung jumlah keseluruhan laporan menggunakan *args
 def hitung_total(*args):
     total = 0
 

@@ -1,9 +1,13 @@
+# modul storage digunakan untuk menyimpan data laporan 
+# dan memuat kembali saat aplikasi dijalankan
+
 import csv
 from pathlib import Path
 from models import LaporanSampah
 
-FILE_DATA = Path(__file__).parent / "data" / "laporan.csv"
+FILE_DATA = Path(__file__).parent / "data" / "laporan.csv" #menyimpan ke laporan.csv
 
+#fungsi mengambil seluruh data lalu menuliskannya ke file .csv agar data disimpan dan tidak hilang
 def simpan_laporan(daftar_laporan):
     FILE_DATA.parent.mkdir(parents=True, exist_ok=True)
 
@@ -18,7 +22,6 @@ def simpan_laporan(daftar_laporan):
         ]
         penulis = csv.DictWriter(file, fieldnames=kolom)
         penulis.writeheader()
-
         for laporan in daftar_laporan:
             penulis.writerow({
                 "id_laporan": laporan.id_laporan,
@@ -29,6 +32,7 @@ def simpan_laporan(daftar_laporan):
                 "status": laporan.status
             })
 
+#fungsi untuk memuat kembali data laporan dari file csv ketika aplikasi dijalankan
 def muat_laporan():
     daftar_laporan = []
     try:
@@ -44,7 +48,6 @@ def muat_laporan():
                 )
                 laporan.status = baris["status"]
                 daftar_laporan.append(laporan)
-
     except FileNotFoundError:
         print("File laporan belum tersedia")
     return daftar_laporan

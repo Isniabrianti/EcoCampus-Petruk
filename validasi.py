@@ -1,3 +1,6 @@
+#validasi.py digunakan untuk memeriksa kelengkapan input laporan
+#agar data yang disimpan sesuai dengan ketentuan
+
 def validasi_laporan(lokasi, jenis_sampah, deskripsi):
     if not lokasi.strip():
         raise ValueError("Lokasi laporan todak boleh kosng")
